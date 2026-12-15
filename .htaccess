@@ -1,0 +1,45 @@
+# CONGEINFO — Portal Transparência
+# Proteção de código-fonte e controle de acesso
+
+# Bloqueia acesso direto a arquivos .html (forçando uso do .php com domain lock)
+<FilesMatch "\.html$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloqueia acesso ao CLAUDE.md e arquivos de projeto (inclui portarias.json)
+<FilesMatch "\.(md|json|sh|log|bak|sql|txt)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloqueia qualquer acesso à pasta de apoio interno (nunca deve ser publicada,
+# mas se for enviada por engano, fica inacessível via URL de qualquer forma)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^APOIO/ - [F,L]
+</IfModule>
+
+# Impede listagem de diretórios
+Options -Indexes
+
+# Desativa assinatura do servidor (não revela versão Apache/PHP)
+ServerSignature Off
+
+# Cabeçalhos de segurança
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+    Header always unset Server
+    # Permissões de segurança sem CSP — VLibras requer liberdade de conexão externa
+</IfModule>
+
+# Cache para o portal (sem cache — garante versão atualizada sempre)
+<FilesMatch "\.php$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </IfModule>
+</FilesMatch>
