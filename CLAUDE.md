@@ -134,8 +134,34 @@ Senha real definida e hash bcrypt fixo hardcoded em `ADMIN_HASH` (13/08/2026) �
 | Dados reais das portarias (2024–2028 estão vazios) | ⏳ Aguardando cliente |
 | Tela de edição de portaria existente / substituição de PDF já anexado | ⏳ Não implementado nesta fase |
 | Confirmar se cliente precisa de múltiplos PDFs por portaria (hoje é só 1) | ⏳ Perguntar se necessidade aparecer |
-| Criar pasta `arquivos/` no servidor (não veio no upload inicial) e testar upload de PDF ponta a ponta em produção | ⏳ Pendente |
+| Criar pasta `arquivos/` no servidor e testar upload de PDF ponta a ponta em produção | ✅ Resolvido (PDFs de 14 e 18/08/2026 subiram pelo painel) |
 | Publicação em produção | ✅ 13/08/2026 — https://portalpmc.com/portariasdiarias-sjp/ |
+| **Cadastrar o novo lote de portarias (15/12/2026, junto com o Paulo)** | ⏳ Próxima sessão — ver seção 10 |
+| Baixar `portarias.json` do servidor antes de comparar/commitar (a cópia local pode estar atrás) | ⏳ Fazer na próxima sessão |
+| Conferir se o repositório GitHub ficou **Private** (o `gh` não está instalado nesta máquina) | ⏳ Conferir |
+| Senha do painel em texto aberto no arquivo `apoio` (fora do git) — considerar guardar em gerenciador de senhas | ⏳ Decisão do Paulo |
+
+---
+
+## 10) Sessão 14/12/2026 — GitHub, CR2 e fluxo de cadastro em lote
+
+- **GitHub:** repositório privado `congeinfobr-cell/portarias-diarias-sjp` (branch `main`), primeiro
+  commit e push feitos. `.gitignore` deixa fora: `apoio` (contém a senha do painel), `visitas.txt`,
+  `*.log`, `.claude/`, `novas-portarias/`.
+- **Portal CR2** (`portalcr2.com.br/diarias/diarias-sao-joao-da-ponta`) **não pode ser incorporado**
+  por iframe: envia `X-Frame-Options: DENY` + `frame-ancestors 'none'`. Solução passada ao Paulo:
+  página WordPress "Diárias – Portarias de Diárias de Viagem" com dois links (nosso portal + CR2).
+- **Senha do painel** confirmada funcionando (está em `apoio`, linha 10). Criada para a Ariane
+  (cliente), que não usa o painel; o Paulo/Claude fazem o cadastro como serviço extra.
+- **Fluxo combinado para o lote de portarias (próxima sessão):**
+  1. Paulo coloca os PDFs em `novas-portarias/` (pasta já criada).
+  2. Claude lê os PDFs (OCR se escaneados) e monta tabela com os 11 campos para o Paulo conferir.
+  3. Com o "pode", cadastra **1 portaria de teste** pelo `painel-portarias.php` via script
+     (login + CSRF + upload do PDF) — nunca sobrescrever `portarias.json` do servidor.
+  4. Paulo confere no site; depois cadastra o restante em lote.
+  5. Baixar `portarias.json` atualizado do servidor, atualizar cópia local e fazer push no GitHub.
+- Atenção no script: o painel tem rate limit de login (5 tentativas / 10 min) e restrição por
+  domínio (`$dominios_permitidos`) — conferir no código antes do primeiro envio.
 
 ---
 
