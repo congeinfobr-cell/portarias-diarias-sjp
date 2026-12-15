@@ -384,6 +384,7 @@ $totalVisitas = registrarEContarVisita();
   table.processos-tabela tbody tr:nth-child(even) { background: var(--bg-alt); }
   table.processos-tabela tbody tr:hover { background: #eaf6ec; }
   table.processos-tabela .num-processo { color: var(--azul); font-weight: 700; }
+  table.processos-tabela tr.linha-clicavel { cursor: pointer; }
   .btn-detalhes {
     padding: 6px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
     background: var(--verde); color: #fff; border: none; border-radius: 4px; cursor: pointer;
@@ -1185,7 +1186,9 @@ function _theadPortariasHtml() {
 }
 
 function _linhaPortariaHtml(p, indice, ano) {
-  return '<tr '
+  // O clique fica só na linha: o do botão Detalhes sobe até ela (mouse e teclado), sem abrir o modal duas vezes
+  return '<tr class="linha-clicavel" title="Clique para ver os detalhes" '
+    + 'onclick="if(!String(window.getSelection()))abrirModalDetalhes(\'' + ano + '\',' + indice + ')" '
     + 'data-busca="' + escapeHtml((p.numeroPortaria + ' ' + p.nome + ' ' + p.cargo + ' ' + p.destino + ' ' + p.motivo).toLowerCase()) + '">'
     + '<td class="num-processo">' + escapeHtml(p.numeroPortaria) + '</td>'
     + '<td>' + escapeHtml(p.dataPortaria) + '</td>'
@@ -1197,7 +1200,7 @@ function _linhaPortariaHtml(p, indice, ano) {
     + '<td>' + escapeHtml(p.motivo) + '</td>'
     + '<td>' + escapeHtml(p.destino) + '</td>'
     + '<td>' + escapeHtml(formatarValor(p.valorTotal)) + '</td>'
-    + '<td><button type="button" class="btn-detalhes" onclick="abrirModalDetalhes(\'' + ano + '\',' + indice + ')">Detalhes</button></td>'
+    + '<td><button type="button" class="btn-detalhes">Detalhes</button></td>'
     + '</tr>';
 }
 
