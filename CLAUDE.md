@@ -140,6 +140,8 @@ Senha real definida e hash bcrypt fixo hardcoded em `ADMIN_HASH` (13/08/2026) �
 | Baixar `portarias.json` do servidor antes de comparar/commitar (a cópia local pode estar atrás) | ⏳ Fazer na próxima sessão |
 | Conferir se o repositório GitHub ficou **Private** (o `gh` não está instalado nesta máquina) | ⏳ Conferir |
 | Senha do painel em texto aberto no arquivo `apoio` (fora do git) — considerar guardar em gerenciador de senhas | ⏳ Decisão do Paulo |
+| **Revisão LGPD (pedido do Paulo para 15/12/2026):** varrer os 52 PDFs publicados e os novos atrás de CPF, RG, matrícula, conta bancária, endereço, telefone (tarjar antes de publicar); conferir campos da tabela, logs (`visitas.txt`, `admin-acesso.log`) e aviso de privacidade da página | ⏳ Primeira tarefa amanhã, antes do lote |
+| Iframe no site da Prefeitura (`saojoaodaponta.pa.gov.br/mapa_do_site/diarias/`) | ✅ 14/12/2026 — `.htaccess` libera `frame-ancestors` só para o `index.php` |
 
 ---
 
