@@ -163,22 +163,19 @@ $totalVisitas = registrarEContarVisita();
   body.modo-contraste .alerta-section,
   body.modo-contraste .main { background: #000 !important; color: #ff0 !important; }
   body.modo-contraste a { color: #0ff !important; }
-  body.modo-contraste .hero { background: #000 !important; }
+  body.modo-contraste .faixa-info { background: #000 !important; }
   body.modo-contraste * { border-color: #ff0 !important; }
   body.modo-contraste .tab-btn { color: #ff0 !important; }
   body.modo-contraste .tab-btn.active { color: #ff0 !important; border-bottom-color: #ff0 !important; }
 
   body.modo-baixavisao { font-size: 18px !important; }
   body.modo-baixavisao .tab-btn { font-size: 15px !important; padding: 12px 20px !important; }
-  body.modo-baixavisao header { height: 76px !important; }
-  body.modo-baixavisao .hero-title { font-size: clamp(28px, 5vw, 60px) !important; }
+  body.modo-baixavisao .header-titles .sistema { font-size: 26px !important; }
+  body.modo-baixavisao .header-desc { font-size: 14px !important; }
 
   body.modo-tea { background: #f5f5f0 !important; }
-  body.modo-tea .hero {
-    background: #2d5a3d !important;
-    background-image: none !important;
-  }
-  body.modo-tea .hero::before { display: none !important; }
+  body.modo-tea header,
+  body.modo-tea .faixa-info { background: #2d5a3d !important; }
   body.modo-tea * { animation: none !important; transition: none !important; }
   body.modo-tea .fade-in { opacity: 1 !important; transform: none !important; }
   body.modo-tea .info-section { background: #3a5a3a !important; }
@@ -212,6 +209,7 @@ $totalVisitas = registrarEContarVisita();
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
+    padding-top: 36px;
     font-family: -apple-system, 'Segoe UI', 'PingFang SC', sans-serif;
     color: var(--preto);
     background: var(--bg);
@@ -220,16 +218,14 @@ $totalVisitas = registrarEContarVisita();
   }
 
   /* ── HEADER ─────────────────────────────────── */
+  /* sticky em vez de fixed: a altura varia (celular, baixa visão) e o conteúdo não precisa de compensação manual */
   header {
-    position: fixed; top: 36px; left: 0; right: 0; z-index: 999;
-    height: 64px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--borda);
-    display: flex; align-items: center;
-    padding: 0 32px;
+    position: sticky; top: 36px; z-index: 999;
+    background: linear-gradient(135deg, #0d2b0d 0%, #1a6b2e 35%, #1a3a6b 70%, #0d1b3a 100%);
+    padding: 10px 32px;
     transition: box-shadow 0.3s;
   }
-  header.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  header.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
 
   .header-inner {
     width: 100%; max-width: 1440px; margin: 0 auto;
@@ -237,18 +233,24 @@ $totalVisitas = registrarEContarVisita();
   }
 
   .header-brasao {
-    height: 44px; width: auto;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+    height: 58px; width: auto; flex-shrink: 0;
+    background: #fff; border-radius: 4px; padding: 2px;
   }
 
-  .header-titles { display: flex; flex-direction: column; line-height: 1.2; }
+  .header-titles { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
   .header-titles .mun {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--cinza);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--amarelo-clr);
   }
-  .header-titles .sistema {
-    font-size: 13px; font-weight: 600; color: var(--preto);
-    letter-spacing: 0.04em;
+  .header-titles .sistema { font-size: 22px; font-weight: 700; color: #fff; }
+  .header-titles .sistema span { color: var(--amarelo-clr); }
+  .header-desc {
+    font-size: 11.5px; line-height: 1.45; color: rgba(255,255,255,0.8); max-width: 640px;
+  }
+
+  .header-acoes {
+    margin-left: auto; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
   }
 
   .header-badge {
@@ -262,73 +264,28 @@ $totalVisitas = registrarEContarVisita();
   .header-badge:hover { background: var(--verde-escuro, #155423); }
 
   .header-restrito {
-    margin-left: auto;
     display: inline-flex; align-items: center; gap: 4px;
     padding: 4px 10px;
     font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #999; border: 1px solid var(--borda); border-radius: 2px;
+    color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.35); border-radius: 2px;
     text-decoration: none;
-    transition: color 0.2s, border-color 0.2s;
   }
-  .header-restrito:hover { color: var(--cinza); border-color: #ccc; }
+  .header-restrito:hover { color: #fff; border-color: #fff; }
 
-  /* ── HERO ────────────────────────────────────── */
-  .hero {
-    min-height: 0;
-    background: linear-gradient(135deg, #0d2b0d 0%, #1a6b2e 35%, #1a3a6b 70%, #0d1b3a 100%);
-    display: flex; align-items: center;
-    padding: 118px 32px 28px;
-    position: relative; overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(
-      45deg,
-      rgba(212,160,23,0.04) 0px,
-      rgba(212,160,23,0.04) 1px,
-      transparent 1px,
-      transparent 40px
-    );
-  }
-
-  .hero-content { position: relative; max-width: 1440px; margin: 0 auto; width: 100%; }
-
-  .hero-label {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
-    text-transform: uppercase; color: var(--amarelo-clr);
-    margin-bottom: 12px;
-  }
-
-  .hero-title {
-    font-size: clamp(22px, 3.5vw, 46px);
-    font-weight: 700; letter-spacing: 0.02em;
-    color: #fff; line-height: 1.2; margin-bottom: 12px;
-  }
-
-  .hero-title span { color: var(--amarelo-clr); }
-
-  .hero-sub {
-    font-size: 14px; color: rgba(255,255,255,0.75);
-    max-width: 620px; line-height: 1.6;
-    margin-bottom: 28px;
-  }
-
-  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
-  .hero-badge {
-    padding: 6px 16px;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  .info-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .info-chip {
+    padding: 3px 10px;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
     text-transform: uppercase;
     border: 1px solid rgba(255,255,255,0.3);
-    color: rgba(255,255,255,0.85);
-    border-radius: 2px;
+    color: rgba(255,255,255,0.88); border-radius: 2px;
   }
-  .hero-badge.destaque {
-    background: var(--amarelo); color: #252728;
-    border-color: var(--amarelo);
-  }
+  .info-chip.destaque { background: var(--amarelo); color: #252728; border-color: var(--amarelo); }
+
+  /* No celular a descrição e os selos saem do cabeçalho fixo e rolam com a página */
+  .faixa-info { display: none; background: #1a4a2a; padding: 12px 16px; }
+  .faixa-info .info-chips { justify-content: flex-start; margin-top: 10px; }
 
   /* ── ALERTAS ─────────────────────────────────── */
   .alerta-section {
@@ -621,19 +578,23 @@ $totalVisitas = registrarEContarVisita();
   .fade-in.visible { opacity:1; transform:translateY(0); }
 
   /* ── RESPONSIVO ──────────────────────────────── */
+  @media (max-width: 1200px) {
+    .header-desc, .header-acoes .info-chips { display: none; }
+    .faixa-info { display: block; }
+  }
   @media (max-width: 768px) {
-    header { padding: 0 16px; top: 36px; }
-    .hero { padding: 90px 20px 24px; }
+    header { padding: 8px 16px; }
+    .header-brasao { height: 44px; }
+    .header-titles .mun { font-size: 9px; letter-spacing: 0.06em; }
+    .header-titles .sistema { font-size: 16px; }
     .main { padding: 20px 16px 60px; }
     .info-section { padding: 40px 16px; }
     footer { padding: 32px 16px 20px; }
     .footer-right { text-align: left; }
     .footer-inner { flex-direction: column; }
-    .hero-badges { display: none; }
   }
   @media (max-width: 480px) {
-    .hero-title { font-size: 22px; }
-    .header-titles .sistema { font-size: 11px; }
+    .header-titles .sistema { font-size: 14px; }
     .header-badge, .header-restrito { display: none; }
   }
 </style>
@@ -712,30 +673,29 @@ $totalVisitas = registrarEContarVisita();
          src="https://portalpmc.com/wp-content/uploads/2026/07/Captura-de-tela-2026-07-03-094002.png"
          alt="Brasão da Prefeitura Municipal de São João da Ponta">
     <div class="header-titles">
-      <span class="mun">Prefeitura Municipal de São João da Ponta — PA</span>
-      <span class="sistema">Portal da Transparência · Portarias de Diárias de Viagem</span>
+      <span class="mun">Prefeitura Municipal de São João da Ponta — PA · Portal da Transparência</span>
+      <h1 class="sistema">Portarias de <span>Diárias de Viagem</span></h1>
+      <p class="header-desc">Portarias que autorizam o pagamento de diárias de viagem a servidores da Prefeitura Municipal de São João da Ponta, organizadas por exercício, com os respectivos dados de viagem, valores e documentos comprobatórios, em cumprimento à Lei de Acesso à Informação.</p>
     </div>
-    <a href="painel-portarias.php" class="header-restrito" title="Área restrita — acesso da administração municipal">🔒 Restrito</a>
+    <div class="header-acoes">
+      <a href="painel-portarias.php" class="header-restrito" title="Área restrita — acesso da administração municipal">🔒 Restrito</a>
+      <div class="info-chips">
+        <span class="info-chip destaque">Lei nº 12.527/2011 — LAI</span>
+        <span class="info-chip">Portal da Transparência Municipal</span>
+        <span class="info-chip">Exercícios 2024–2028</span>
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-content">
-    <p class="hero-label">Portal da Transparência — Governo Municipal</p>
-    <h1 class="hero-title">Portarias de <span>Diárias de Viagem</span></h1>
-    <p class="hero-sub">
-      Portarias que autorizam o pagamento de diárias de viagem a servidores da Prefeitura Municipal de
-      São João da Ponta, organizadas por exercício, com os respectivos dados de viagem, valores e
-      documentos comprobatórios, em cumprimento à Lei de Acesso à Informação.
-    </p>
-    <div class="hero-badges">
-      <span class="hero-badge destaque">Lei nº 12.527/2011 — LAI</span>
-      <span class="hero-badge">Portal da Transparência Municipal</span>
-      <span class="hero-badge">Exercícios 2024–2028</span>
-    </div>
-  </div>
-</section>
+<div class="faixa-info">
+  <p class="header-desc" style="display:block">Portarias que autorizam o pagamento de diárias de viagem a servidores da Prefeitura Municipal de São João da Ponta, organizadas por exercício, com os respectivos dados de viagem, valores e documentos comprobatórios, em cumprimento à Lei de Acesso à Informação.</p>
+  <div class="info-chips">
+        <span class="info-chip destaque">Lei nº 12.527/2011 — LAI</span>
+        <span class="info-chip">Portal da Transparência Municipal</span>
+        <span class="info-chip">Exercícios 2024–2028</span>
+      </div>
+</div>
 
 <!-- ── ALERTA ── -->
 <div class="alerta-section">
@@ -927,6 +887,7 @@ $totalVisitas = registrarEContarVisita();
   <!-- Desenvolvido por CONGEINFO © 2026 — congeinfo.br@gmail.com — Portal Portarias de Diárias de Viagem — São João da Ponta PA — Lei nº 9.610/1998 -->
 </footer>
 
+<button type="button" id="btn-voltar-topo" class="btn-topo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <script>
 // ─── ACESSIBILIDADE ───────────────────────────────────────────────────────────
 
@@ -1279,7 +1240,7 @@ function renderTabelaPortarias(lista) {
 function irParaMesPortarias(idSecao) {
   var el = document.getElementById(idSecao);
   if (!el) return;
-  var offset = window.innerWidth <= 768 ? 92 : 100;
+  var offset = document.getElementById('header').offsetHeight + 36;
   var y = el.getBoundingClientRect().top + window.pageYOffset - offset - 12;
   window.scrollTo({ top: y, behavior: 'smooth' });
 }
@@ -1314,6 +1275,16 @@ function limparFiltrosPortarias() {
   renderTabelaPortarias(cachePortarias[anoPortariasAtivo] || portariasDoAno);
 }
 
+// Ignora acento, caixa e ordem: todas as palavras digitadas precisam aparecer no campo
+function normalizarBusca(v) {
+  return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function casaPalavras(texto, busca) {
+  var alvo = normalizarBusca(texto);
+  return normalizarBusca(busca).split(/[^a-z0-9]+/).every(function(palavra){ return alvo.indexOf(palavra) !== -1; });
+}
+
 function pesquisarPortarias() {
   var fAno = document.getElementById('filtro-ano').value.trim();
   var fNumero = document.getElementById('filtro-numero').value.trim().toLowerCase();
@@ -1335,6 +1306,7 @@ function pesquisarPortarias() {
     && !fQtdMin && !fQtdMax && !fDataDe && !fDataAte;
   if (semFiltroNenhum) {
     renderTabelaPortarias(cachePortarias[anoPortariasAtivo] || portariasDoAno);
+    irParaMesPortarias('area-tabela-portarias');
     return;
   }
 
@@ -1346,10 +1318,10 @@ function pesquisarPortarias() {
     if (fAno && ano !== fAno) return;
     (cachePortarias[ano] || []).forEach(function(p, i) {
       if (fNumero && (p.numeroPortaria || '').toLowerCase().indexOf(fNumero) === -1) return;
-      if (fNome && (p.nome || '').toLowerCase().indexOf(fNome) === -1) return;
-      if (fCargo && (p.cargo || '').toLowerCase().indexOf(fCargo) === -1) return;
-      if (fDestino && (p.destino || '').toLowerCase().indexOf(fDestino) === -1) return;
-      if (fMotivo && (p.motivo || '').toLowerCase().indexOf(fMotivo) === -1) return;
+      if (fNome && !casaPalavras(p.nome, fNome)) return;
+      if (fCargo && !casaPalavras(p.cargo, fCargo)) return;
+      if (fDestino && !casaPalavras(p.destino, fDestino)) return;
+      if (fMotivo && !casaPalavras(p.motivo, fMotivo)) return;
 
       var dataISO = parseDataBRparaISO(p.dataPortaria);
       if (fDataDe && (!dataISO || dataISO < fDataDe)) return;
@@ -1377,6 +1349,7 @@ function pesquisarPortarias() {
   if (!achados.length) {
     area.innerHTML = '<div class="aviso-sem-julgamento">Nenhuma portaria encontrada com esses filtros.</div>';
     _dadosExibidosAtualmente = [];
+    irParaMesPortarias('area-tabela-portarias');
     return;
   }
 
@@ -1393,7 +1366,14 @@ function pesquisarPortarias() {
     + '<tbody>' + linhas + '</tbody></table></div>';
 
   _dadosExibidosAtualmente = achados.map(function(a){ return a.p; });
+  irParaMesPortarias('area-tabela-portarias');
 }
+
+document.querySelectorAll('.filtro-campo input').forEach(function(campo) {
+  campo.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); pesquisarPortarias(); }
+  });
+});
 
 // ─── EXPORTAR DADOS (Art. 8º, §3º, II, Lei 12.527/2011) ─────────────────────
 
@@ -1614,7 +1594,6 @@ _prefetchTodosOsAnos();
 })();
 </script>
 
-<button type="button" id="btn-voltar-topo" class="btn-topo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
 <!-- CONGEINFO:WATERMARK:PORTARIAS-DIARIAS-SJP-2026:v1.0 -->
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;font-size:1px;color:transparent;pointer-events:none;user-select:none">
