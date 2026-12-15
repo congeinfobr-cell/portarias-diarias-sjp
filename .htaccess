@@ -37,6 +37,14 @@ ServerSignature Off
     # Permissões de segurança sem CSP — VLibras requer liberdade de conexão externa
 </IfModule>
 
+# Só a página pública pode ser incorporada (Elementor/iframe) no portal da Prefeitura; o painel continua SAMEORIGIN
+<Files "index.php">
+    <IfModule mod_headers.c>
+        Header always unset X-Frame-Options
+        Header always add Content-Security-Policy "frame-ancestors 'self' https://saojoaodaponta.pa.gov.br https://www.saojoaodaponta.pa.gov.br https://portalcr2.com.br https://www.portalcr2.com.br https://portalpmc.com https://www.portalpmc.com"
+    </IfModule>
+</Files>
+
 # Cache para o portal (sem cache — garante versão atualizada sempre)
 <FilesMatch "\.php$">
     <IfModule mod_headers.c>
