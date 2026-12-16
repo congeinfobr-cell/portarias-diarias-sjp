@@ -169,9 +169,9 @@ Senha real definida e hash bcrypt fixo hardcoded em `ADMIN_HASH` (13/08/2026) �
 
 ## 11) Sessão 15/12/2026 — lote 104-133 e ajustes da página
 
-- **Cadastradas 18 portarias** (104, 105, 109, 110, 117-119, 121-124, 126, 128-133); 2026 com 38 no ar.
-- **Aguardando correção da Ariane (10):** 106, 107, 108, 111, 112, 113, 114, 115, 116, 125. PDFs corrigidos
-  vão em `novas-portarias/corrigidas/`. 120 e 127 não foram recebidas. Relatório em `relatorios/`.
+- **Lote 104-133 publicado por completo (28 portarias)**; 2026 com 48 no ar. 120 e 127 não foram recebidas.
+- A 106 foi corrigida pela Ariane (R$ 200,00; o campo "Ciente" ainda traz outra servidora). As demais com
+  divergência foram publicadas como estão, por decisão da Ariane, com observação em "Detalhes".
 - **Página:** linha da tabela abre os detalhes; Pesquisar/Enter desce até os resultados; busca ignora
   acento e ordem das palavras; botão voltar ao topo corrigido (ficava antes dele no DOM, depois do script).
 - **Cabeçalho:** o banner grande (hero) foi removido; título, descrição e selos ficam no cabeçalho verde
